@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Azerbaijan</title>
+
+    <style>
+        /* GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #faf7f1;
+            color: #263746;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        .hero {
+            height: 205px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(
+                to bottom,
+                #887b72,
+                #d3a17b
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 5px #555;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #f0f0f0;
+        }
+
+        /* SUN */
+        .sun {
+            position: absolute;
+            top: -35px;
+            right: 10%;
+            width: 65px;
+            height: 65px;
+            background: #ffdc6b;
+            border-radius: 50%;
+        }
+
+        /* MOUNTAINS */
+        .mountains {
+            position: absolute;
+            inset: 0;
+        }
+
+        .mountain {
+            position: absolute;
+            inset: 0;
+        }
+
+        .mountain-1 {
+            background: #203e50;
+            clip-path: polygon(
+                0 45%,
+                7% 4%,
+                23% 65%,
+                43% 0,
+                66% 100%,
+                0 100%
+            );
+        }
+
+        .mountain-2 {
+            background: #305c79;
+            clip-path: polygon(
+                0 53%,
+                19% 90%,
+                42% 47%,
+                57% 100%,
+                77% 58%,
+                93% 98%,
+                100% 83%,
+                100% 100%,
+                0 100%
+            );
+        }
+
+        .mountain-3 {
+            background: #203e50;
+            clip-path: polygon(
+                25% 100%,
+                43% 50%,
+                56% 100%,
+                77% 17%,
+                97% 69%,
+                100% 60%,
+                100% 100%
+            );
+        }
+
+        /* NAVIGATION */
+        .navigation {
+            min-height: 45px;
+            background: #1b2d3a;
+            border-top: 5px solid #ed3348;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 10px;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            transition: color 0.3s;
+        }
+
+        .navigation a:hover {
+            color: #35bfd0;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 950px;
+            width: 90%;
+            margin: 22px auto;
+        }
+
+        section {
+            margin-bottom: 24px;
+            scroll-margin-top: 15px;
+        }
+
+        section h2 {
+            color: #36556a;
+            font-size: 19px;
+            border-bottom: 3px solid #35b8c6;
+            padding-bottom: 5px;
+            margin-bottom: 14px;
+        }
+
+        .subheading {
+            color: #40596b;
+            font-size: 14px;
+            margin: 12px 0 10px;
+        }
+
+        /* TOP DESTINATIONS */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .destination-card {
+            min-height: 145px;
+            background: white;
+            padding: 16px;
+            border: 3px solid;
+            border-radius: 9px;
+        }
+
+        .destination-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .destination-card p {
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .baku {
+            border-color: #35b8c6;
+        }
+
+        .sheki {
+            border-color: #bd6275;
+            border-style: dashed;
+        }
+
+        .gabala {
+            border-color: #5c9b46;
+            border-style: double;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #203746;
+            color: white;
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .notice,
+        .warning {
+            padding: 12px 15px;
+            margin-top: 12px;
+            font-size: 12px;
+            border-left: 5px solid;
+        }
+
+        .notice {
+            background: #dff6fc;
+            border-color: #31b9c7;
+        }
+
+        .warning {
+            background: #fffcc7;
+            border-color: #f1dd45;
+        }
+
+        /* BORDER STYLE GALLERY */
+        .border-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .border-sample,
+        .width-sample {
+            background: white;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 12px;
+            padding: 5px;
+            border-width: 3px;
+            border-color: #639c50;
+        }
+
+        .dotted {
+            border-style: dotted;
+        }
+
+        .dashed {
+            border-style: dashed;
+        }
+
+        .solid {
+            border-style: solid;
+        }
+
+        .double {
+            border-style: double;
+        }
+
+        .groove {
+            border-style: groove;
+        }
+
+        .ridge {
+            border-style: ridge;
+        }
+
+        .inset {
+            border-style: inset;
+        }
+
+        .outset {
+            border-style: outset;
+        }
+
+        .none {
+            border-style: none;
+        }
+
+        .hidden {
+            border-style: hidden;
+        }
+
+        .mix {
+            border-style: dotted dashed solid double;
+        }
+
+        /* BORDER WIDTH AND SIDES */
+        .width-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .width-sample {
+            border-color: #333;
+            min-height: 45px;
+        }
+
+        .thin {
+            border-width: thin;
+            border-style: solid;
+        }
+
+        .medium {
+            border-width: medium;
+            border-style: solid;
+        }
+
+        .thick {
+            border-width: thick;
+            border-style: solid;
+        }
+
+        .different-widths {
+            border-style: solid;
+            border-width: 8px 3px 5px 10px;
+        }
+
+        .different-colors {
+            border-style: solid;
+            border-width: 2px;
+            border-color: #35b8c6 #ed3348
+                         #ed3348 #65a34d;
+        }
+
+        .bottom-only {
+            border: none;
+            border-bottom: 3px solid #bd6275;
+        }
+
+        /* ROUNDED BORDERS */
+        .rounded-grid {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rounded {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border: 2px solid #263746;
+            min-width: 115px;
+            height: 46px;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .radius-5 {
+            border-radius: 5px;
+        }
+
+        .radius-20 {
+            border-radius: 20px;
+        }
+
+        .pill {
+            border-radius: 50px;
+        }
+
+        .circle {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+        }
+
+        .leaf {
+            border-color: #639c50;
+            border-radius: 25px 0 25px 0;
+        }
+
+        /* COLOR LAB */
+        .color-lab {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 8px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #f5e8dc;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent 0 10px,
+                #d6a18b 10px 12px,
+                transparent 12px 20px
+            );
+        }
+
+        .color-card,
+        .alpha-card {
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px 4px;
+            color: white;
+            border-radius: 5px;
+            font-size: 11px;
+            box-shadow: 0 2px 4px #999;
+        }
+
+        .color-card span,
+        .alpha-card span {
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .tomato {
+            background-color: tomato;
+        }
+
+        .hex {
+            background-color: #0092bc;
+        }
+
+        .rgb {
+            background-color: rgb(0, 175, 80);
+        }
+
+        .hsl {
+            background-color: hsl(351, 80%, 45%);
+        }
+
+        .alpha-card {
+            background-color: rgba(75, 75, 75, 0.5);
+            border: 1px dashed #777;
+        }
+
+        .hsla {
+            background-color: hsla(210, 70%, 50%, 0.3);
+            color: #243746;
+        }
+
+        /* AZERBAIJAN FLAG */
+        .flag {
+            width: 250px;
+            max-width: 100%;
+            height: 120px;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue,
+        .flag-red,
+        .flag-green {
+            height: 33.333%;
+        }
+
+        .flag-blue {
+            background: #00b5d8;
+        }
+
+        .flag-red {
+            background: #ed2939;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .flag-green {
+            background: #509e2f;
+        }
+
+        .crescent {
+            font-size: 28px;
+            line-height: 1;
+            transform: rotate(-25deg);
+        }
+
+        .star {
+            font-size: 17px;
+            margin-left: 3px;
+        }
+
+        /* BACKGROUND LAB */
+        .background-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .background-sample {
+            position: relative;
+            min-height: 105px;
+            padding: 8px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #fff9f0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .repeat {
+            background-image: radial-gradient(
+                circle at center,
+                #d78d42 0 3px,
+                #fff9f0 4px 7px,
+                #d78d42 8px 9px,
+                transparent 10px
+            );
+            background-size: 24px 24px;
+        }
+
+        .repeat-x {
+            background-image: radial-gradient(
+                circle,
+                #d78d42 0 4px,
+                #fff9f0 5px 8px,
+                #d78d42 9px,
+                transparent 10px
+            );
+            background-size: 24px 24px;
+            background-repeat: repeat-x;
+            background-position: bottom;
+        }
+
+        .repeat-y {
+            background-image: radial-gradient(
+                circle,
+                #d78d42 0 4px,
+                #fff9f0 5px 8px,
+                #d78d42 9px,
+                transparent 10px
+            );
+            background-size: 24px 24px;
+            background-repeat: repeat-y;
+            background-position: right;
+        }
+
+        .no-repeat {
+            background-color: #fff9f0;
+            background-image: none;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .shorthand {
+            background: #ffda70;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* OPACITY EXAMPLES */
+        .opacity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .opacity {
+            padding: 15px 10px;
+            color: white;
+            font-size: 12px;
+            background: #ed3348;
+            border-radius: 4px;
+        }
+
+        .opacity-1 {
+            opacity: 1;
+        }
+
+        .opacity-06 {
+            opacity: 0.6;
+        }
+
+        .opacity-02 {
+            opacity: 0.2;
+        }
+
+        .rgba-03 {
+            background-color: rgba(237, 51, 72, 0.3);
+            color: #263746;
+        }
+
+        /* THREE WAYS TO INSERT CSS */
+        .css-example {
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 3px solid;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .external {
+            background-color: #dff6fc;
+            border-color: #35b8c6;
+        }
+
+        .internal {
+            background-color: #23834e;
+            border-color: #5c9b46;
+            color: white;
+        }
+
+        .inline {
+            background-color: #704b8d;
+            border: 3px dotted #f1dd45;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: #1b2d3a;
+            color: white;
+            padding: 18px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 700px) {
+            .hero {
+                height: 190px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .navigation {
+                gap: 12px;
+            }
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .border-grid,
+            .width-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .color-lab {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .background-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .opacity-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                width: 94%;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .border-grid,
+            .width-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .color-lab {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <div class="sun"></div>
+
+        <div class="mountains">
+            <div class="mountain mountain-1"></div>
+            <div class="mountain mountain-2"></div>
+            <div class="mountain mountain-3"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Discover Azerbaijan</h1>
+            <p>The Land of Fire — a CSS travel guide</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#gallery">Border Gallery</a>
+        <a href="#colors">Color Lab</a>
+        <a href="#backgrounds">Background Lab</a>
+        <a href="#howto">How To</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- TOP DESTINATIONS -->
+        <section id="destinations">
+            <h2>Top Destinations</h2>
+
+            <div class="destination-grid">
+
+                <article class="destination-card baku">
+                    <h3>Baku</h3>
+                    <p>
+                        The capital on the Caspian Sea, famous
+                        for the Flame Towers and the Old City.
+                    </p>
+                    <span class="tag">Capital</span>
+                </article>
+
+                <article class="destination-card sheki">
+                    <h3>Sheki</h3>
+                    <p>
+                        Home of the Khan's Palace with its
+                        beautiful shebeke stained-glass windows.
+                    </p>
+                    <span class="tag">History</span>
+                </article>
+
+                <article class="destination-card gabala">
+                    <h3>Gabala</h3>
+                    <p>
+                        Green mountains, lakes and cable cars
+                        in the heart of the Greater Caucasus.
+                    </p>
+                    <span class="tag">Nature</span>
+                </article>
+
+            </div>
+
+            <div class="notice">
+                <strong>Note:</strong>
+                Best time to visit is from April to June
+                or September to October.
+            </div>
+
+            <div class="warning">
+                <strong>Warning:</strong>
+                Mountain roads can be closed in winter.
+                Check road conditions before travelling!
+            </div>
+        </section>
+
+        <!-- BORDER GALLERY -->
+        <section id="gallery">
+            <h2>Border Style Gallery</h2>
+
+            <div class="border-grid">
+                <div class="border-sample dotted">dotted</div>
+                <div class="border-sample dashed">dashed</div>
+                <div class="border-sample solid">solid</div>
+                <div class="border-sample double">double</div>
+                <div class="border-sample groove">groove</div>
+                <div class="border-sample ridge">ridge</div>
+                <div class="border-sample inset">inset</div>
+                <div class="border-sample outset">outset</div>
+                <div class="border-sample none">none</div>
+                <div class="border-sample hidden">hidden</div>
+                <div class="border-sample mix">mix</div>
+            </div>
+
+            <h3 class="subheading">Border Width &amp; Sides</h3>
+
+            <div class="width-grid">
+                <div class="width-sample thin">thin</div>
+                <div class="width-sample medium">medium</div>
+                <div class="width-sample thick">thick</div>
+                <div class="width-sample different-widths">
+                    4 different widths
+                </div>
+                <div class="width-sample different-colors">
+                    4 different colors
+                </div>
+                <div class="width-sample bottom-only">
+                    bottom only
+                </div>
+            </div>
+
+            <h3 class="subheading">Rounded Borders</h3>
+
+            <div class="rounded-grid">
+                <div class="rounded radius-5">radius 5px</div>
+                <div class="rounded radius-20">radius 20px</div>
+                <div class="rounded pill">pill</div>
+                <div class="rounded circle">circle</div>
+                <div class="rounded leaf">leaf</div>
+            </div>
+        </section>
+
+        <!-- COLOR LAB -->
+        <section id="colors">
+            <h2>Color Lab</h2>
+
+            <div class="color-lab">
+
+                <div class="color-card tomato">
+                    <strong>Name</strong>
+                    <span>tomato</span>
+</div>
+
+                <div class="color-card hex">
+                    <strong>HEX</strong>
+                    <span>#0092bc</span>
+                </div>
+
+                <div class="color-card rgb">
+                    <strong>RGB</strong>
+                    <span>rgb(0, 175, 80)</span>
+                </div>
+
+                <div class="color-card hsl">
+                    <strong>HSL</strong>
+                    <span>hsl(351, 80%, 45%)</span>
+                </div>
+
+                <div class="alpha-card">
+                    <strong>RGBA</strong>
+                    <span>alpha 0.5</span>
+                </div>
+
+                <div class="alpha-card hsla">
+                    <strong>HSLA</strong>
+                    <span>alpha 0.3</span>
+                </div>
+
+            </div>
+
+            <h3 class="subheading">Azerbaijan Flag</h3>
+
+            <div class="flag">
+                <div class="flag-blue"></div>
+                <div class="flag-red"></div>
+                <div class="flag-green"></div>
+            </div>
+        </section>
+
+        <!-- BACKGROUND LAB -->
+        <section id="backgrounds">
+            <h2>Background Lab</h2>
+
+            <div class="background-grid">
+                <div class="background-sample repeat">repeat</div>
+                <div class="background-sample repeat-x">repeat-x</div>
+                <div class="background-sample repeat-y">repeat-y</div>
+                <div class="background-sample no-repeat">
+                    no-repeat + position
+                    <span style="position: absolute; right: 12px; bottom: 8px; font-size: 28px;">🔥</span>
+                </div>
+                <div class="background-sample shorthand">
+                    shorthand
+                    <span style="font-size: 28px; margin-left: 6px;">🔥</span>
+                </div>
+            </div>
+
+            <!-- OPACITY EXAMPLES -->
+            <div class="opacity-grid">
+                <div class="opacity opacity-1">opacity 1</div>
+                <div class="opacity opacity-06">opacity 0.6</div>
+                <div class="opacity opacity-02">opacity 0.3</div>
+                <div class="opacity rgba-03">rgba 0.3</div>
+            </div>
+        </section>
+
+        <!-- THREE WAYS TO INSERT CSS -->
+        <section id="howto">
+            <h2>Three Ways to Insert CSS</h2>
+
+            <div class="css-example external">
+                I am styled by the <strong>external</strong> style sheet.
+            </div>
+
+            <div class="css-example internal">
+                I am styled by the <strong>internal</strong> &lt;style&gt; element.
+            </div>
+
+            <div class="css-example inline" style="background-color: #704b8d; border: 3px dotted #f1dd45; color: white;">
+                I am styled by an <strong>inline</strong> style attribute.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Discover Azerbaijan — The Land of Fire
+    </footer>
+
+</body>
+</html>
