@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 — CSS Workshop & Baku Coffee House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 20px; background: #e9e9e9; }
+        .task-section { max-width: 1000px; margin: 0 auto 32px; }
+        .task-heading { font: bold 24px Arial, sans-serif; text-align: center; margin: 10px 0 18px; color: #222; }
+        .workshop-page { font-family: Arial, sans-serif; background-color: #f4f6f8; color: #333; padding: 20px; }
+        .coffee-page { font-family: Arial, sans-serif; background-color: #f4efeb; color: #3b2317; padding: 0; }
+        .workshop-page {
+font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+}
+.workshop-page h1 {
+text-align: center;
+            color: #111;
+            margin-bottom: 30px;
+}
+.workshop-page .workshop-card {
+background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-sizing: border-box;
+}
+.workshop-page .section-title {
+font-size: 18px;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+}
+.workshop-page .section-title::before {
+content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: #00aa55;
+            margin-right: 8px;
+}
+.workshop-page .outline-container {
+display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+}
+.workshop-page .outline-box {
+width: 100px;
+            height: 50px;
+            background-color: #e6f4ea;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #000;
+}
+.workshop-page .o-dotted {
+outline: 3px dotted #00aa55;
+}
+.workshop-page .o-dashed {
+outline: 3px dashed #00aa55;
+}
+.workshop-page .o-solid {
+outline: 3px solid #00aa55;
+}
+.workshop-page .o-double {
+outline: 4px double #00aa55;
+}
+.workshop-page .o-groove {
+outline: 4px groove #00aa55;
+}
+.workshop-page .o-ridge {
+outline: 4px ridge #00aa55;
+}
+.workshop-page .o-inset {
+outline: 4px inset #00aa55;
+}
+.workshop-page .o-outset {
+outline: 4px outset #00aa55;
+}
+.workshop-page .box-model-wrapper {
+background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+}
+.workshop-page .outer-margin {
+background-color: #f3bc8a;
+            padding: 20px;
+            width: fit-content;
+            margin-bottom: 10px;
+}
+.workshop-page .outer-border {
+background-color: #b3c280;
+            border: 5px solid #333;
+            padding: 25px;
+}
+.workshop-page .inner-content {
+background-color: #82b1be;
+            width: 300px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #111;
+}
+.workshop-page .box-formula {
+font-size: 14px;
+            margin-top: 10px;
+            color: #111;
+}
+.workshop-page .cards-container {
+display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+}
+.workshop-page .team-card {
+width: 280px;
+            background-color: #fff;
+            padding: 25px;
+            text-align: center;
+            box-sizing: border-box;
+}
+.workshop-page .card-1 {
+border: 2px solid #00aa55;
+}
+.workshop-page .card-2 {
+outline: 2px dashed #0080ff;
+}
+.workshop-page .card-3 {
+outline: 2px dotted #ff8c00;
+}
+.workshop-page .avatar {
+width: 60px;
+            height: 60px;
+            background-color: #222;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+            font-size: 18px;
+}
+.workshop-page .name {
+font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #111;
+}
+.workshop-page .role {
+font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+}
+.workshop-page .follow-btn {
+background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 8px 25px;
+            cursor: pointer;
+            font-size: 14px;
+            outline: 1px solid #cc0066;
+            outline-offset: 2px;
+}
+.workshop-page .follow-btn:focus {
+outline: 2px solid #cc0066;
+}
+        .coffee-page {
+background-color: #f4efeb;
+            font-family: Arial, sans-serif;
+            color: #3b2317;
+            margin: 0;
+            padding: 0;
+}
+.coffee-page header {
+background-color: #4b3228;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+}
+.coffee-page header h1 {
+font-family: 'Caveat', cursive, serif;
+            font-size: 48px;
+            margin: 0;
+}
+.coffee-page header p {
+font-style: italic;
+            font-size: 14px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+}
+.coffee-page .container {
+max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+}
+.coffee-page .card {
+background-color: white;
+            border-radius: 8px; /* Rounded Borders */
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.coffee-page h2.section-title {
+font-size: 20px;
+            color: #b55400;
+            border-left: 4px solid #b55400;
+            padding-left: 10px;
+            margin-bottom: 20px;
+}
+.coffee-page .fonts-grid {
+display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+}
+.coffee-page .font-box {
+background-color: #fdf8f0;
+            border: 1px solid #e6d7c3;
+            padding: 15px;
+            border-radius: 4px;
+}
+.coffee-page .font-box span {
+font-size: 11px;
+            color: #777;
+            display: block;
+            margin-bottom: 8px;
+}
+.coffee-page .f-times {
+font-family: "Times New Roman", serif;
+}
+.coffee-page .f-arial {
+font-family: Arial, sans-serif;
+}
+.coffee-page .f-courier {
+font-family: "Courier New", monospace;
+}
+.coffee-page .f-audio {
+font-family: 'Audiowide', cursive;
+}
+.coffee-page .style-list p {
+margin: 8px 0;
+            line-height: 1.6; /* Text Spacing */
+}
+.coffee-page .s-normal {
+font-style: normal;
+}
+.coffee-page .s-italic {
+font-style: italic;
+}
+.coffee-page .s-bold {
+font-weight: bold;
+}
+.coffee-page .s-caps {
+font-variant: small-caps;
+}
+.coffee-page .menu-item {
+display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dotted #dcd6d0;
+}
+.coffee-page .menu-item:last-child {
+border-bottom: none;
+}
+.coffee-page .menu-left {
+display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+}
+.coffee-page .menu-price {
+color: #d35400;
+            font-weight: bold;
+}
+.coffee-page .contact-list {
+list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+}
+.coffee-page .contact-list li {
+display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+}
+.coffee-page .contact-list i {
+color: #d35400;
+            width: 20px;
+            text-align: center;
+}
+.coffee-page .social-icons {
+display: flex;
+            gap: 12px;
+}
+.coffee-page .social-icons a {
+display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 36px;
+            height: 36px;
+            background-color: #4b3228;
+            color: white;
+            border-radius: 50%; /* Rounded Borders */
+            text-decoration: none;
+            transition: background-color 0.3s;
+}
+.coffee-page .social-icons a:hover {
+background-color: #d35400;
+}
+        @media (max-width: 650px) {
+            .workshop-page .cards-container { justify-content: center; }
+            .coffee-page .fonts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .workshop-page .inner-content { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <section class="task-section">
+        <h2 class="task-heading">Part 1 — CSS Box Model &amp; Outline Workshop</h2>
+        <div class="workshop-page">
+
+    <h1>CSS Box Model & Outline Workshop</h1>
+
+    <div class="workshop-card">
+        <div class="section-title">Part 1 — Outline Styles</div>
+        <div class="outline-container">
+            <div class="outline-box o-dotted">dotted</div>
+            <div class="outline-box o-dashed">dashed</div>
+            <div class="outline-box o-solid">solid</div>
+            <div class="outline-box o-double">double</div>
+            <div class="outline-box o-groove">groove</div>
+            <div class="outline-box o-ridge">ridge</div>
+            <div class="outline-box o-inset">inset</div>
+            <div class="outline-box o-outset">outset</div>
+        </div>
+    </div>
+
+    <div class="workshop-card">
+        <div class="section-title">Part 2 — Box Model</div>
+        <div class="box-model-wrapper">
+            <div class="outer-margin">
+                <div class="outer-border">
+                    <div class="inner-content">Content 300 × 80</div>
+                </div>
+            </div>
+            <div class="box-formula">
+                Total width = 20 + 5 + 25 + 300 + 25 + 5 + 20 = <b>400px</b>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="workshop-card">
+        <div class="section-title">Part 3 — Team Cards</div>
+        <div class="cards-container">
+          
+            <div class="team-card card-1">
+                <div class="avatar">AL</div>
+                <div class="name">Aysel Aliyeva</div>
+                <div class="role">Frontend Developer</div>
+                <button class="follow-btn">Follow</button>
+            </div>
+
+            
+            <div class="team-card card-2">
+                <div class="avatar">RM</div>
+                <div class="name">Rashad Mammadov</div>
+                <div class="role">UI / UX Designer</div>
+                <button class="follow-btn">Follow</button>
+            </div>
+
+            
+            <div class="team-card card-3">
+                <div class="avatar">NH</div>
+                <div class="name">Nigar Hasanova</div>
+                <div class="role">Backend Developer</div>
+                <button class="follow-btn">Follow</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+    </section>
+    <section class="task-section">
+        <h2 class="task-heading">Part 2 — Baku Coffee House</h2>
+        <div class="coffee-page">
+
+    <header>
+        <h1><i class="fa-solid fa-mug-hot"></i> Baku Coffee House</h1>
+        <p>FRESH COFFEE EVERY MORNING SINCE 2010</p>
+    </header>
+
+    <div class="container">
+        
+       
+        <div class="card">
+            <h2 class="section-title">Part 1 — Font Families</h2>
+            <div class="fonts-grid">
+                <div class="font-box">
+                    <span>"Times New Roman", serif</span>
+                    <div class="f-times">Fresh coffee every morning</div>
+                </div>
+                <div class="font-box">
+                    <span>Arial, sans-serif</span>
+                    <div class="f-arial">Fresh coffee every morning</div>
+                </div>
+                <div class="font-box">
+                    <span>"Courier New", monospace</span>
+                    <div class="f-courier">Fresh coffee every morning</div>
+                </div>
+                <div class="font-box">
+                    <span>Audiowide (Google Font)</span>
+                    <div class="f-audio" style="font-size: 13px;">Fresh coffee every morning</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 30px;">Font Style, Weight & Variant</h2>
+            <div class="style-list">
+                <p>font-style: normal — <span class="s-normal">Espresso</span></p>
+                <p>font-style: italic — <span class="s-italic">Espresso</span></p>
+                <p>font-weight: bold — <span class="s-bold">Espresso</span></p>
+                <p>FONT-VARIANT: SMALL-CAPS — <span class="s-caps">Espresso</span></p>
+            </div>
+        </div>
+
+      
+        <div class="card">
+            <h2 class="section-title">Part 2 — Our Menu</h2>
+            
+            <div class="menu-item">
+                <div class="menu-left">
+                    <i class="fa-solid fa-mug-saucer"></i>
+                    <span>Cappuccino</span>
+                </div>
+                <div class="menu-price">4.50 ₼</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>Azerbaijani Tea</span>
+                </div>
+                <div class="menu-price">3.00 ₼</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>Cheesecake</span>
+                </div>
+                <div class="menu-price">6.00 ₼</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-left">
+                    <i class="fa-solid fa-ice-cream"></i>
+                    <span>Ice Cream</span>
+                </div>
+                <div class="menu-price">3.50 ₼</div>
+            </div>
+        </div>
+
+       
+        <div class="card">
+            <h2 class="section-title">Part 3 — Contact Us</h2>
+            
+            <ul class="contact-list">
+                <li><i class="fa-solid fa-location-dot"></i> 28 Nizami Street, Baku</li>
+                <li><i class="fa-solid fa-phone"></i> +994 12 555 12 12</li>
+                <li><i class="fa-solid fa-envelope"></i> hello@bakucoffee.az</li>
+                <li><i class="fa-solid fa-clock"></i> Every day 08:00 – 22:00</li>
+            </ul>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+    </section>
+</body>
+</html>
