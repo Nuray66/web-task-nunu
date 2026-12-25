@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Kitablar</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main>
+    <h1 th:text="${pageTitle}">Kitablar</h1>
+
+    <div class="message" th:if="${message}" th:text="${message}"></div>
+
+    <p th:if="${books.isEmpty()}">Hələ kitab yoxdur</p>
+
+    <table th:unless="${books.isEmpty()}">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Müəllif</th>
+            <th>Səhifə</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book, stat : ${books}" th:classappend="${stat.odd} ? 'grey'">
+            <td th:text="${stat.count}">1</td>
+            <td>
+                <a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}">Ad</a>
+                <span class="badge" th:if="${book.pages > 500}">Uzun oxu</span>
+            </td>
+            <td th:text="${book.author}">Müəllif</td>
+            <td th:text="${book.pages}">0</td>
+            <td>
+                <span th:if="${book.available}">Mövcuddur</span>
+                <span th:unless="${book.available}">Verilib</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

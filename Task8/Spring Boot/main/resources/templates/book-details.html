@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Kitab məlumatı</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main>
+    <h1 th:text="${book.title}">Ad</h1>
+
+    <table class="details">
+        <tr><th>ID</th><td th:text="${book.id}">1</td></tr>
+        <tr><th>Ad</th><td th:text="${book.title}">Ad</td></tr>
+        <tr><th>Müəllif</th><td th:text="${book.author}">Müəllif</td></tr>
+        <tr><th>ISBN</th><td th:text="${book.isbn}">ISBN</td></tr>
+        <tr>
+            <th>Səhifə</th>
+            <td>
+                <span th:text="${book.pages}">0</span>
+                <span class="badge" th:if="${book.pages > 500}">Uzun oxu</span>
+            </td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>
+                <span th:if="${book.available}">Mövcuddur</span>
+                <span th:unless="${book.available}">Verilib</span>
+            </td>
+        </tr>
+    </table>
+
+    <p><a th:href="@{/books}">&larr; Siyahıya qayıt</a></p>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

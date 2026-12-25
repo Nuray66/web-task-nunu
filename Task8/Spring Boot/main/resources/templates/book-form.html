@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Kitab əlavə et</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main>
+    <h1 th:text="${pageTitle}">Kitab əlavə et</h1>
+
+    <form th:action="@{/books}" th:object="${book}" method="post">
+
+        <div class="field">
+            <label for="title">Ad</label>
+            <input type="text" id="title" th:field="*{title}">
+            <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <div class="field">
+            <label for="author">Müəllif</label>
+            <input type="text" id="author" th:field="*{author}">
+            <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+        </div>
+
+        <div class="field">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" th:field="*{isbn}">
+            <div class="error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></div>
+        </div>
+
+        <div class="field">
+            <label for="pages">Səhifə sayı</label>
+            <input type="text" id="pages" th:field="*{pages}">
+            <div class="error" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}"></div>
+        </div>
+
+        <button type="submit">Saxla</button>
+    </form>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

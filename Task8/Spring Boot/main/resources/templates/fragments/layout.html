@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="az">
+<body>
+
+<header th:fragment="header" class="site-header">
+    <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+    <span class="site-name" th:text="${siteName}">Site</span>
+    <nav>
+        <a th:href="@{/books}">Kitablar</a>
+        <a th:href="@{/books/new}">Kitab əlavə et</a>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <p>&copy; <span th:text="${siteName}">Site</span> &middot; Spring Boot + Thymeleaf</p>
+</footer>
+
+</body>
+</html>
